@@ -19,3 +19,73 @@ The entire process is automated using Tasker, Termux, and AutoInput, eliminating
 **Tasker, Termux, and AutoInput integration:** Combines all three tools to handle automation, command execution, and UI interactions.\
 **Detailed logging:** Logs each step performed by Termux for easier monitoring and troubleshooting.\
 **No root required:** Works without requiring root access.
+
+## Requirements
+*Tasker apk\
+*Termux apk\
+*AutoInput apk\
+*Shizuku installed and paired\
+*Tasker project file(SHIZUKU.prj.xml)\
+*Termux script files(adb_connect.sh, adb_pair.sh, adb_reset.sh, adb_start_shizuku.sh, open_wireless_debug.sh)
+
+## Installation and Setup
+**Termux Setup:**
+1. Install Termux on your device.\
+2. Grant Termux the Display over other apps permission.\
+3. Download script.zip from this repository.
+4. Extract the ZIP file and make sure all .sh files are located directly inside:\
+              Download/script/
+5. Open Termux and execute the following command to create the Tasker scripts directory, move the shell scripts, and grant execution permissions:
+
+```bash
+mkdir -p ~/.termux/tasker && mv ~/storage/shared/Download/script/*.sh ~/.termux/tasker/ && chmod +x ~/.termux/tasker/*.sh
+```
+**Note:** If Termux cannot access your Download folder, first execute:
+```bash
+termux-setup-storage
+```
+6. Install the required packages one by one:
+```bash
+   pkg update
+   pkg install android-tools
+   pkg install curl
+   pkg install netcat-openbsd
+   pkg install coreutils
+   pkg install expect
+```
+7. Verify that the required commands are available:
+```bash
+command -v adb curl nc timeout bash expect
+```
+8. Open the Termux properties file:
+```bash
+nano ~/.termux/termux.properties
+``` 
+Add or modify the following setting:
+```bash
+allow-external-apps=true
+```
+9. Save the file and completely restart Termux for the changes to take effect.
+
+**Tasker Setup:**
+1. Install Tasker on your device.
+2. Open Tasker and complete its initial setup.
+3. Download the Tasker project file SHIZUKU.prj.xml from this repository.
+4. Import the project into Tasker.
+5. Grant all necessary permissions requested by Tasker.
+6. Make sure Tasker is allowed to run in the background and is not restricted by battery optimization.
+
+**AutoInput Setup:**
+1. Install AutoInput on your device.
+2. Open AutoInput and complete its initial setup.
+3. Grant the required permissions: Accessibility, Background autostart, and any other permissions requested by AutoInput.
+4. Make sure AutoInput is allowed to run in the background.
+
+**A few important recommendations:**
+**Termux storage:** The termux-setup-storage command is important because a fresh Termux installation generally cannot access shared storage until permission is granted.\
+**External apps:** allow-external-apps=true allows external applications such as Tasker to invoke Termux commands. Only enable it for trusted applications.\
+**Script directory:** mv command assumes the ZIP contains .sh files directly inside Download/script/, not inside another nested folder.
+
+## Initialization:
+1. Reboot your device and connect to WIFI.
+2. Follow the pairing process.
