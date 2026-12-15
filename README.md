@@ -7,8 +7,8 @@ When the device reboots, Tasker automatically enables Wireless Debugging once th
 Once this initial setup is complete, Shizuku can be restarted whenever its service stops without having to enable Wireless Debugging again manually.
 The entire process is automated using Tasker, Termux, and AutoInput, eliminating the need for root access.
 ### It uses three powerful Android automation tools:
-**Tasker:** Handles boot automation and background monitoring.
-**Termux:** Executes shell scripts and commands.
+**Tasker:** Handles boot automation and background monitoring.\
+**Termux:** Executes shell scripts and commands.\
 **AutoInput:** Automates UI interactions when needed, particularly for Wireless Debugging and ADB pairing with Termux.
 
 ## Features
