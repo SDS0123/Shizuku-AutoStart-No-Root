@@ -12,10 +12,10 @@ The entire process is automated using Tasker, Termux, and AutoInput, eliminating
 **AutoInput:** Automates UI interactions when needed, particularly for Wireless Debugging and ADB pairing with Termux.
 
 ## Features
-**Automatic Shizuku startup:** Starts Shizuku automatically after device boot.
-**Continuous monitoring:** Monitors Shizuku service status while the device is running.
-**Automatic recovery:** Attempts to restart Shizuku whenever its service stops.
-**Automatic ADB pairing:** Automatically pairs Termux with Wireless Debugging again if authorization is revoked.
-**Tasker, Termux, and AutoInput integration:** Combines all three tools to handle automation, command execution, and UI interactions.
-**Detailed logging:** Logs each step performed by Termux for easier monitoring and troubleshooting.
+**Automatic Shizuku startup:** Starts Shizuku automatically after device boot.\
+**Continuous monitoring:** Monitors Shizuku service status while the device is running.\
+**Automatic recovery:** Attempts to restart Shizuku whenever its service stops.\
+**Automatic ADB pairing:** Automatically pairs Termux with Wireless Debugging again if authorization is revoked.\
+**Tasker, Termux, and AutoInput integration:** Combines all three tools to handle automation, command execution, and UI interactions.\
+**Detailed logging:** Logs each step performed by Termux for easier monitoring and troubleshooting.\
 **No root required:** Works without requiring root access.
