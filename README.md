@@ -81,7 +81,7 @@ allow-external-apps=true
 3. Grant the required permissions: Accessibility, Background autostart, and any other permissions requested by AutoInput.
 4. Make sure AutoInput is allowed to run in the background.
 
-**A few important recommendations:**
+**A few important recommendations:**\
 **Termux storage:** The termux-setup-storage command is important because a fresh Termux installation generally cannot access shared storage until permission is granted.\
 **External apps:** allow-external-apps=true allows external applications such as Tasker to invoke Termux commands. Only enable it for trusted applications.\
 **Script directory:** mv command assumes the ZIP contains .sh files directly inside Download/script/, not inside another nested folder.
