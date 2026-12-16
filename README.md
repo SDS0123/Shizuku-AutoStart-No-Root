@@ -30,21 +30,20 @@ The entire process is automated using Tasker, Termux, and AutoInput, eliminating
 
 ## Installation and Setup
 **Termux Setup:**
-1. Install Termux on your device.\
-2. Grant Termux the Display over other apps permission.\
+1. Install Termux on your device.
+2. Grant Termux the Display over other apps permission.
 3. Download script.zip from this repository.
 4. Extract the ZIP file and make sure all .sh files are located directly inside:\
               Download/script/
-5. Open Termux and execute the following command to create the Tasker scripts directory, move the shell scripts, and grant execution permissions:
-
-```bash
-mkdir -p ~/.termux/tasker && mv ~/storage/shared/Download/script/*.sh ~/.termux/tasker/ && chmod +x ~/.termux/tasker/*.sh
-```
-**Note:** If Termux cannot access your Download folder, first execute:
+5. Grant Termux access to the Download folder:
 ```bash
 termux-setup-storage
 ```
-6. Install the required packages one by one:
+6. Open Termux and execute the following command to create the Tasker scripts directory, move the shell scripts, and grant execution permissions:
+```bash
+mkdir -p ~/.termux/tasker && mv ~/storage/shared/Download/script/*.sh ~/.termux/tasker/ && chmod +x ~/.termux/tasker/*.sh
+```
+7. Install the required packages one by one:
 ```bash
    pkg update
    pkg install android-tools
@@ -53,11 +52,11 @@ termux-setup-storage
    pkg install coreutils
    pkg install expect
 ```
-7. Verify that the required commands are available:
+8. Verify that the required commands are available:
 ```bash
 command -v adb curl nc timeout bash expect
 ```
-8. Open the Termux properties file:
+9. Open the Termux properties file:
 ```bash
 nano ~/.termux/termux.properties
 ``` 
@@ -65,7 +64,7 @@ Add or modify the following setting:
 ```bash
 allow-external-apps=true
 ```
-9. Save the file and completely restart Termux for the changes to take effect.
+10. Save the file and completely restart Termux for the changes to take effect.
 
 **Tasker Setup:**
 1. Install Tasker on your device.
@@ -82,10 +81,22 @@ allow-external-apps=true
 4. Make sure AutoInput is allowed to run in the background.
 
 **A few important recommendations:**\
-**Termux storage:** The termux-setup-storage command is important because a fresh Termux installation generally cannot access shared storage until permission is granted.\
-**External apps:** allow-external-apps=true allows external applications such as Tasker to invoke Termux commands. Only enable it for trusted applications.\
-**Script directory:** mv command assumes the ZIP contains .sh files directly inside Download/script/, not inside another nested folder.
+**Termux storage:** The **termux-setup-storage** command is important because a fresh Termux installation generally cannot access shared storage until permission is granted.\
+**External apps:** **allow-external-apps=true** allows external applications such as Tasker to invoke Termux commands. Only enable it for trusted applications.\
+**Script directory:** **mv** command assumes the *.sh files are present directly inside Download/script/, not inside another nested folder.
 
 ## Initialization:
-1. Reboot your device and connect to WIFI.
-2. Follow the pairing process.
+1. Reboot your device and connect to Wi-Fi. After a few seconds, Tasker should automatically redirect you to the **Wireless Debugging** screen. (Make sure Developer Options are enabled.) 
+2. On the Wireless Debugging screen, tap **Pair device with pairing code**.
+3. If prompted, enable Wireless Debugging. You can also enable it using the Wireless Debugging **Quick Settings tile**, if available.
+4. Keep the pairing screen open and follow the next instructions to complete ADB pairing with Termux.
+
+## Important Notes:
+1. Make sure the **Display over other apps** permission is granted to all three applications: Tasker, Termux, and AutoInput.
+2. Make sure **Developer Options** is enabled before starting.
+3. Keep Wi-Fi enabled throughout the initialization process.
+4. Do not close the Wireless Debugging pairing screen until pairing is completed.
+5. Some Android manufacturers impose additional background activity restrictions. Configure the necessary settings if required.
+6. Accept any ADB authorization or permission prompts that appear during the process.
+7. Allow Tasker and Termux to complete their initial operations before manually launching Shizuku.
+
