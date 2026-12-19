@@ -90,6 +90,11 @@ allow-external-apps=true
 2. On the Wireless Debugging screen, tap **Pair device with pairing code**.
 3. If prompted, enable Wireless Debugging. You can also enable it using the Wireless Debugging **Quick Settings tile**, if available.
 4. Keep the pairing screen open and follow the next instructions to complete ADB pairing with Termux.
+5. Once pairing is successful, Tasker (the master controller) will automatically return you to the home screen and instruct Termux to execute the script that starts Shizuku.
+6. Once the script finishes, a toast notification will indicate whether the operation was successful or failed. To review the results of each step executed by Termux, run the following command in Termux:
+```bash
+tail -n 50 log.txt
+```
 
 ## Important Notes:
 1. Make sure the **Display over other apps** permission is granted to all three applications: Tasker, Termux, and AutoInput.
