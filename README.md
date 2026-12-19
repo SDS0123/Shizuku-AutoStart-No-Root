@@ -104,4 +104,5 @@ tail -n 50 log.txt
 5. Some Android manufacturers impose additional background activity restrictions. Configure the necessary settings if required.
 6. Accept any ADB authorization or permission prompts that appear during the process.
 7. Allow Tasker and Termux to complete their initial operations before manually launching Shizuku.
+8. TCP port 5555 remains open for Shizuku restoration. Use with caution on untrusted networks.
 
